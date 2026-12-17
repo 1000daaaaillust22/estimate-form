@@ -456,20 +456,6 @@
                                 </div>
                             </label>
 
-                            <label class="cursor-pointer relative block bg-white schedule-option" data-value="2027-04">
-                                <input type="radio" name="schedule" value="2027-04" class="custom-radio sr-only" required>
-                                <div class="border-2 border-gray-200 rounded-xl p-4 transition-colors hover:border-orange-200 flex items-start option-container">
-                                    <div class="radio-icon w-5 h-5 rounded-full border-2 border-gray-300 mr-3 mt-0.5 flex-shrink-0 transition-colors flex items-center justify-center"><div class="w-2 h-2 rounded-full bg-white"></div></div>
-                                    <div class="w-full">
-                                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between w-full">
-                                            <div class="font-bold text-gray-900 schedule-title">2027年4月着手 / 2027年5月末納品</div>
-                                            <div class="stock-badge mt-1 sm:mt-0 inline-block px-2 py-0.5 text-xs font-bold rounded-full hidden"></div>
-                                        </div>
-                                        <div class="text-xs text-gray-500 mt-1 schedule-desc">制作期間：約3週間～4週間</div>
-                                    </div>
-                                </div>
-                            </label>
-
                             <label class="cursor-pointer relative block bg-white schedule-option" data-value="2027-05">
                                 <input type="radio" name="schedule" value="2027-05" class="custom-radio sr-only" required>
                                 <div class="border-2 border-gray-200 rounded-xl p-4 transition-colors hover:border-orange-200 flex items-start option-container">
@@ -1095,15 +1081,14 @@
         // ==========================================
         const scheduleMaxStocks = {
             '2027-02': 1,
-            '2027-04': 1,
             '2027-05': 1,
             '2027-06': 1,
             '2027-07': 1
         };
 
-        // 2027年2月枠は満枠（キャンセル待ちのみ）。4月～7月の各1枠は既存の残数を引き継ぎます。
+        // 2027年2月枠は満枠（キャンセル待ちのみ）。5月～7月の各1枠は既存の残数を引き継ぎます。
         const scheduleStockStorageKey = 'senda_schedule_stocks_v4';
-        const initialScheduleStocks = { '2027-02': 0, '2027-04': 1, '2027-05': 1, '2027-06': 1, '2027-07': 1 };
+        const initialScheduleStocks = { '2027-02': 0, '2027-05': 1, '2027-06': 1, '2027-07': 1 };
         let scheduleStocks = { ...initialScheduleStocks };
         try {
             const savedStocks = JSON.parse(localStorage.getItem(scheduleStockStorageKey) || 'null');
@@ -1576,8 +1561,6 @@
                 '2027-01-hand': '2027年1月着手～（通常の制作期間：3日～5日）',
                 '2027-02': '2027年2月着手 / 2027年4月末納品',
                 '2027-02-waitlist': '2027年2月着手 / 2027年4月末納品（キャンセル待ち）',
-                '2027-04': '2027年4月着手 / 2027年5月末納品',
-                '2027-04-waitlist': '2027年4月着手 / 2027年5月末納品（キャンセル待ち）',
                 '2027-05': '2027年5月着手 / 2027年6月末納品',
                 '2027-05-waitlist': '2027年5月着手 / 2027年6月末納品（キャンセル待ち）',
                 '2027-06': '2027年6月着手 / 2027年7月末納品',
@@ -1762,7 +1745,6 @@
                 const primaryValue = selected.replace('-waitlist', '');
                 const candidates = [
                     ['2027-02', '2027年2月着手 / 2027年4月末納品'],
-                    ['2027-04', '2027年4月着手 / 2027年5月末納品'],
                     ['2027-05', '2027年5月着手 / 2027年6月末納品'],
                     ['2027-06', '2027年6月着手 / 2027年7月末納品'],
                     ['2027-07', '2027年7月着手 / 2027年8月末納品']
